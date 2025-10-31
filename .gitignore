@@ -1,0 +1,29 @@
+# Node
+node_modules
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Builds
+dist
+build
+.next
+out
+.eslintcache
+
+# Turbo
+.turbo
+
+# Env
+.env
+.env*.local
+
+# OS
+.DS_Store
+
+# Logs
+logs
+*.log
+*.log.*
+

@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ArtMode {
+  pixel
+  hd
+}
+
+enum Direction {
+  N
+  E
+  S
+  W
+  NE
+  SE
+  SW
+  NW
+}
+
+enum AnimKey {
+  idle
+  walk
+  run
+  attack
+  hurt
+  death
+  jump
+  cast
+  block
+}
+
+enum SheetPreset {
+  godot_spriteframes
+  unity_2d
+  phaser
+  rpgmaker
+}
+
+model User {
+  id         String      @id @default(uuid())
+  email      String      @unique
+  name       String?
+  workspaces Workspace[] @relation("UserWorkspaces")
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+model Workspace {
+  id        String    @id @default(uuid())
+  name      String
+  ownerId   String
+  owner     User      @relation("UserWorkspaces", fields: [ownerId], references: [id])
+  projects  Project[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Project {
+  id         String     @id @default(uuid())
+  workspaceId String
+  workspace  Workspace  @relation(fields: [workspaceId], references: [id])
+  name       String
+  art_mode   ArtMode
+  pixel_size Int?
+  palette    Json?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  characters Character[]
+  branches   Branch[]
+}
+
+model Character {
+  id                  String       @id @default(uuid())
+  projectId           String
+  project             Project      @relation(fields: [projectId], references: [id])
+  name                String
+  brief               Json
+  style_dna           Json
+  reference_image_url String?
+  seed_base           BigInt
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+  pose_sets           PoseSet[]
+  generations         Generation[]
+  sheets              Sheet[]
+}
+
+model PoseSet {
+  id          String    @id @default(uuid())
+  characterId String
+  character   Character @relation(fields: [characterId], references: [id])
+  name        String
+  plan        Json
+}
+
+model Generation {
+  id           String     @id @default(uuid())
+  characterId  String
+  character    Character  @relation(fields: [characterId], references: [id])
+  anim         AnimKey
+  direction    Direction
+  frame_index  Int
+  variants     Int        @default(5)
+  job_id       String
+  status       String
+  prompt       Json
+  seed         BigInt
+  outputs      Json
+  chosen_index Int?
+
+  @@index([characterId, anim, direction, frame_index])
+}
+
+model Sheet {
+  id           String     @id @default(uuid())
+  characterId  String
+  character    Character  @relation(fields: [characterId], references: [id])
+  preset       SheetPreset
+  manifest     Json
+  image_url    String
+  layers       Json?
+  created_from Json?
+  createdAt    DateTime   @default(now())
+}
+
+model Branch {
+  id               String   @id @default(uuid())
+  projectId        String
+  project          Project  @relation(fields: [projectId], references: [id])
+  parent_branch_id String?
+  name             String
+  snapshot         Json
+}

@@ -1,0 +1,20 @@
+{
+  "name": "sprite-studio",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.0.0",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "build": "turbo run build --cache-dir .turbo",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test -- --pass-with-no-tests",
+    "format": "prettier -c ."
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "prettier": "^3.3.3",
+    "eslint": "^9.0.0"
+  }
+}
+
