@@ -350,6 +350,12 @@ When implementing specific features, refer to these blueprint sections:
 
 ---
 
+## Housekeeping
+
+- **Build output:** `pnpm build` (Turbo) writes `apps/web/.next/`, `dist/` in `services/api`, `workers/temporal` and `packages/shared`, and the `.turbo/` cache. Delete stale copies and `*.log` files once a fresh build or test run supersedes them; never commit them.
+- **Docs:** Keep `blueprint.md` the single source of truth. Update its Version Matrix and "Last Updated" in place, and delete superseded notes or research instead of adding parallel copies.
+- **Keep in sync:** When workspace layout, scripts, versions, env vars, or Cloud Run setup (`infra/*.yaml`, `.github/workflows/deploy-cloud-run.yml`) change, update `README.md`, this file (including the stale "Current State" / "Architecture Overview" notes), and `blueprint.md` in the same change.
+
 ## Project-Specific Decisions (Don't Change Without Discussion)
 
 **Why Imagen 4.0 Fast over Gemini for sprites?**
